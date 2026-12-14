@@ -146,7 +146,7 @@ pub fn expand(input: TokenStream) -> TokenStream {
                 target_os = "linux",
                 target_os = "macos",
                 target_os = "ios",
-                target_os = "tvos",
+                target_os = "tvos", target_os = "watchos", target_os = "visionos",
                 target_os = "android",
                 target_os = "fuchsia",
                 target_os = "illumos",
@@ -167,7 +167,7 @@ pub fn expand(input: TokenStream) -> TokenStream {
                     ),
                     link_name = #linux_section_start
                 )]
-                #[cfg_attr(any(target_os = "macos", target_os = "ios", target_os = "tvos"), link_name = #macho_section_start)]
+                #[cfg_attr(any(target_os = "macos", target_os = "ios", target_os = "tvos", target_os = "watchos", target_os = "visionos"), link_name = #macho_section_start)]
                 #[cfg_attr(target_os = "illumos", link_name = #illumos_section_start)]
                 #[cfg_attr(any(target_os = "freebsd", target_os = "openbsd"), link_name = #bsd_section_start)]
                 static LINKME_START: [<#ty as #linkme_path::#private::Slice>::Element; 0];
@@ -183,7 +183,7 @@ pub fn expand(input: TokenStream) -> TokenStream {
                     ),
                     link_name = #linux_section_stop
                 )]
-                #[cfg_attr(any(target_os = "macos", target_os = "ios", target_os = "tvos"), link_name = #macho_section_stop)]
+                #[cfg_attr(any(target_os = "macos", target_os = "ios", target_os = "tvos", target_os = "watchos", target_os = "visionos"), link_name = #macho_section_stop)]
                 #[cfg_attr(target_os = "illumos", link_name = #illumos_section_stop)]
                 #[cfg_attr(any(target_os = "freebsd", target_os = "openbsd"), link_name = #bsd_section_stop)]
                 static LINKME_STOP: [<#ty as #linkme_path::#private::Slice>::Element; 0];
@@ -199,7 +199,7 @@ pub fn expand(input: TokenStream) -> TokenStream {
                     ),
                     link_name = #linux_dupcheck_start
                 )]
-                #[cfg_attr(any(target_os = "macos", target_os = "ios", target_os = "tvos"), link_name = #macho_dupcheck_start)]
+                #[cfg_attr(any(target_os = "macos", target_os = "ios", target_os = "tvos", target_os = "watchos", target_os = "visionos"), link_name = #macho_dupcheck_start)]
                 #[cfg_attr(target_os = "illumos", link_name = #illumos_dupcheck_start)]
                 #[cfg_attr(any(target_os = "freebsd", target_os = "openbsd"), link_name = #bsd_dupcheck_start)]
                 static DUPCHECK_START: ();
@@ -215,7 +215,7 @@ pub fn expand(input: TokenStream) -> TokenStream {
                     ),
                     link_name = #linux_dupcheck_stop
                 )]
-                #[cfg_attr(any(target_os = "macos", target_os = "ios", target_os = "tvos"), link_name = #macho_dupcheck_stop)]
+                #[cfg_attr(any(target_os = "macos", target_os = "ios", target_os = "tvos", target_os = "watchos", target_os = "visionos"), link_name = #macho_dupcheck_stop)]
                 #[cfg_attr(target_os = "illumos", link_name = #illumos_dupcheck_stop)]
                 #[cfg_attr(any(target_os = "freebsd", target_os = "openbsd"), link_name = #bsd_dupcheck_stop)]
                 static DUPCHECK_STOP: ();
@@ -280,7 +280,7 @@ pub fn expand(input: TokenStream) -> TokenStream {
                 ),
                 #unsafe_attr(#link_section_attr = #linux_dupcheck)
             )]
-            #[cfg_attr(any(target_os = "macos", target_os = "ios", target_os = "tvos"), #unsafe_attr(#link_section_attr = #macho_dupcheck))]
+            #[cfg_attr(any(target_os = "macos", target_os = "ios", target_os = "tvos", target_os = "watchos", target_os = "visionos"), #unsafe_attr(#link_section_attr = #macho_dupcheck))]
             #[cfg_attr(any(target_os = "uefi", target_os = "windows"), #unsafe_attr(#link_section_attr = #windows_dupcheck))]
             #[cfg_attr(target_os = "illumos", #unsafe_attr(#link_section_attr = #illumos_dupcheck))]
             #[cfg_attr(any(target_os = "freebsd", target_os = "openbsd"), #unsafe_attr(#link_section_attr = #bsd_dupcheck))]
@@ -291,7 +291,7 @@ pub fn expand(input: TokenStream) -> TokenStream {
                 target_os = "linux",
                 target_os = "macos",
                 target_os = "ios",
-                target_os = "tvos",
+                target_os = "tvos", target_os = "watchos", target_os = "visionos",
                 target_os = "windows",
                 target_os = "uefi",
                 target_os = "android",
@@ -369,7 +369,7 @@ pub fn expand(input: TokenStream) -> TokenStream {
                     ),
                     #unsafe_attr(#link_section_attr = $linux_section)
                 )]
-                #[cfg_attr(any(target_os = "macos", target_os = "ios", target_os = "tvos"), #unsafe_attr(#link_section_attr = $macho_section))]
+                #[cfg_attr(any(target_os = "macos", target_os = "ios", target_os = "tvos", target_os = "watchos", target_os = "visionos"), #unsafe_attr(#link_section_attr = $macho_section))]
                 #[cfg_attr(any(target_os = "uefi", target_os = "windows"), #unsafe_attr(#link_section_attr = $windows_section))]
                 #[cfg_attr(target_os = "illumos", #unsafe_attr(#link_section_attr = $illumos_section))]
                 #[cfg_attr(any(target_os = "freebsd", target_os = "openbsd"), #unsafe_attr(#link_section_attr = $bsd_section))]
